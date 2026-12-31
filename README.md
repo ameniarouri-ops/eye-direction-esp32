@@ -1,5 +1,7 @@
 # ESP32 Eye-Direction Classifier — Simulation Prototype
 
+[![Circuit consistency](https://github.com/ameniarouri-ops/eye-direction-esp32/actions/workflows/circuit-check.yml/badge.svg)](https://github.com/ameniarouri-ops/eye-direction-esp32/actions/workflows/circuit-check.yml)
+
 A small ESP32 prototype that classifies a relative left, centre or right direction from two analog inputs. The current Wokwi circuit uses two potentiometers as **simulated sensor signals**; it does not measure a person's eyes.
 
 > **Status:** simulation-stage learning project. No real infrared eye sensors, real participant data, clinical use or validated eye-tracking accuracy are claimed.
@@ -24,7 +26,7 @@ The thresholds are calculated from the recorded calibration averages. Hold each 
 | CENTER indicator LED | 26 |
 | RIGHT indicator LED | 27 |
 
-The Wokwi diagram uses two potentiometers, three LEDs and 220 Ω resistors. See [diagram.json](diagram.json).
+The Wokwi diagram uses two potentiometers, three LEDs and 220 Ω resistors. See [diagram.json](diagram.json). GitHub Actions checks the diagram JSON and verifies that the firmware GPIO definitions appear in the wiring.
 
 ## Run in Wokwi
 
