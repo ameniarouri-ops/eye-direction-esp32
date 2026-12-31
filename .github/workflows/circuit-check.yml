@@ -1,0 +1,41 @@
+name: Circuit consistency
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate Wokwi wiring against firmware pins
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          diagram = json.loads(Path("diagram.json").read_text(encoding="utf-8"))
+          sketch = Path("sketch.ino").read_text(encoding="utf-8")
+
+          expected = {
+              "PIN_LEFT": ("34", "esp:34"),
+              "PIN_RIGHT": ("35", "esp:35"),
+              "LED_LEFT": ("25", "esp:25"),
+              "LED_CENTER": ("26", "esp:26"),
+              "LED_RIGHT": ("27", "esp:27"),
+          }
+          connections = {endpoint for wire in diagram["connections"] for endpoint in wire[:2]}
+          for symbol, (gpio, endpoint) in expected.items():
+              assert f"{symbol} = {gpio}" in sketch, f"{symbol} does not match expected GPIO {gpio}"
+              assert endpoint in connections, f"{endpoint} is not connected in diagram.json"
+
+          print("Wokwi diagram JSON is valid and all firmware GPIOs are represented.")
+          PY
